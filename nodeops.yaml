@@ -1,0 +1,130 @@
+# NodeOps Cloud Deployment Configuration
+# Astra Node Monitor - GStreamer Pipeline Health Monitoring
+
+# Defines the version of the configuration format
+version: 0.1
+
+# Services are a collection of workloads that work together
+services:
+  # Main monitoring service with backend + dashboard
+  astra-monitor:
+    # Container image (make sure it's pushed to Docker Hub as public)
+    image: martininguyen/astra-monitor:latest
+
+    # Determines when to fetch the latest version of the workload
+    imagePullPolicy: Always
+
+    # Defines the command to run; empty by default (uses Dockerfile CMD)
+    command: []
+
+    # Specifies arguments for the command; empty by default
+    args: []
+
+    # Defines network-related settings
+    ports:
+      # WebSocket API port
+      - containerPort: 9000
+        protocol: TCP
+        expose: false # Internal only - accessed via dashboard
+
+      # Web Dashboard port (main entry point)
+      - containerPort: 4173
+        protocol: TCP
+        expose: true # This will generate the URL for external access
+
+    # Defines environment variables for the workload
+    env:
+      # Virtual display for GStreamer screen capture
+      - name: DISPLAY
+        value: ":99"
+
+      # GStreamer plugin path
+      - name: GST_PLUGIN_PATH
+        value: "/usr/lib/x86_64-linux-gnu/gstreamer-1.0"
+
+      # User-configurable: Bitrate warning threshold
+      - name: BITRATE_THRESHOLD
+        value: "{{.BITRATE_THRESHOLD}}"
+        default: "3000"
+        info: "Alert when bitrate exceeds this value (Kbps)"
+
+      # User-configurable: Buffer warning level
+      - name: BUFFER_WARNING_LEVEL
+        value: "{{.BUFFER_WARNING_LEVEL}}"
+        default: "70"
+        info: "Alert when buffer fill percentage exceeds this value (%)"
+
+      # Application environment
+      - name: APP_ENV
+        value: "{{.ENV}}"
+        default: "production"
+        info: "Application environment: development, staging, or production"
+
+    # Specifies the minimum resource allocation
+    # This also specifies the template price
+    # CU = max(cpu/1000, memory/1000)
+    # For this app: max(1000/1000, 2000/1000) = max(1, 2) = 2 CUs
+    resourceUsage:
+      idle:
+        cpu: 1000    # 1 CPU core (1000 millicores)
+        memory: 2000 # 2 GB RAM (2000 MB)
+
+
+######## Application Information ########
+# Astra Node Monitor - Real-time GStreamer Pipeline Health Monitoring
+#
+# What this application does:
+# - Monitors GStreamer video pipelines in real-time
+# - Detects silent failures that standard monitors miss
+# - Tracks bitrate, buffer health, and encoder performance
+# - Provides WebSocket API for integration
+# - Includes interactive demo of failure detection
+#
+# How to use after deployment:
+# 1. Access the dashboard at the provided URL (port 4173)
+# 2. Try the "Simulate Error" demo to see silent failure detection
+# 3. Integrate with your app using WebSocket (ws://YOUR_URL:9000)
+#
+# WebSocket API Example:
+#   const ws = new WebSocket('ws://YOUR_URL:9000');
+#   ws.onmessage = (event) => {
+#     const data = JSON.parse(event.data);
+#     if (data.type === 'node_status') {
+#       console.log('Bitrate:', data.payload.bitrateKbps, 'Kbps');
+#       console.log('Buffer:', data.payload.bufferPercent, '%');
+#       console.log('Status:', data.payload.status);
+#     }
+#   };
+#
+# Message Types:
+# - node_status: Pipeline health (sent every 1 second)
+# - node_log: Error/warning/info events
+# - client_update: WebSocket connection count
+#
+# Demo Controls:
+# - "Simulate Error": Trigger encoder stall (bitrate → 0, buffer → 100%)
+# - "Reset Error": Recover from simulated failure
+#
+# Use Cases:
+# - Live streaming operations (detect encoder stalls)
+# - Video encoding services (monitor batch jobs)
+# - Surveillance systems (ensure continuous recording)
+# - CDN origin servers (predict congestion)
+# - Education platforms (ensure webinar quality)
+#
+# GitHub: https://github.com/martininguyen/astra-monitor
+# License: MIT
+######## Application Information ########
+
+
+######## NodeOps Constraints ########
+# 1. Maximum 5 services can be deployed.
+# 2. CU = max(total CPU/1000, total Memory/1000); Max 4 CUs can be deployed.
+# 3. Only one service can be exposed outside the world.
+# 4. In upgrade, template does not allow adding service(s) or updating service(s) resources.
+#
+# This template uses:
+# - Services: 1 (astra-monitor)
+# - CUs: 2 (max(1000/1000, 2000/1000) = 2)
+# - Exposed ports: 1 (port 4173)
+######## NodeOps Constraints ########

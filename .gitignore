@@ -1,0 +1,215 @@
+# Astra Monitor - Git Ignore
+
+######## Build Directories ########
+build/
+build-*/
+bin/
+Release/
+Debug/
+RelWithDebInfo/
+MinSizeRel/
+out/
+*.dir/
+
+######## CMake Generated Files ########
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Makefile
+*.cmake
+!CMakeLists.txt
+CTestTestfile.cmake
+_deps/
+
+######## Compiled Binaries ########
+# Executables
+*.exe
+astra_monitoring
+astra_monitoring.exe
+
+# Libraries
+*.dll
+*.so
+*.so.*
+*.dylib
+*.a
+*.lib
+
+# Object files
+*.obj
+*.o
+*.slo
+*.lo
+
+# Debug files
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.map
+
+######## C/C++ ########
+*.gch
+*.pch
+*.la
+*.lai
+
+######## Node.js / UI ########
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# UI specific
+ui/node_modules/
+ui/dist/
+ui/.svelte-kit/
+ui/.vite/
+ui/package-lock.json
+ui/yarn.lock
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+######## IDEs and Editors ########
+# VSCode
+.vscode/
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Vim
+*.swp
+*.swo
+*~
+.*.sw?
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+*.vcxproj.user
+.vs/
+
+######## OS Files ########
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+nul
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+######## Logs ########
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+######## Environment & Config ########
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+######## Temporary Files ########
+*.tmp
+*.temp
+*.bak
+*.cache
+.cache/
+tmp/
+temp/
+
+######## Docker ########
+.docker/
+*.tar
+docker-compose.override.yml
+
+######## Test Coverage ########
+coverage/
+*.cover
+*.coverage
+.coverage
+.coverage.*
+htmlcov/
+.nyc_output/
+
+######## GStreamer / Media Files ########
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.webm
+*.ts
+*.m3u8
+
+######## Profiling ########
+*.prof
+gmon.out
+perf.data
+perf.data.old
+callgrind.out.*
+
+######## Archives ########
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+######## Misc ########
+*.orig
+.eslintcache
+.stylelintcache
+.parcel-cache/
+*.pid
+*.seed
+*.pid.lock
